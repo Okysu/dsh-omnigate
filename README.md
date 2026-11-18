@@ -95,14 +95,14 @@ Base URL 已预置。需要改网关地址时，展开 **自定义设置** 修�
 | GLM-5.2（免费） | off, minimal, low, medium, high, xhigh, max |
 | GLM-5.3-Flash / FlashX | low, high, max |
 | GPT-5.6 Sol / Terra、GPT-6 Sol、GPT-6.1 Terra | off, low, medium, high, xhigh, max |
-| GPT-6 Astra、GPT-6.1 Sol | low, medium, high, xhigh, max |
+| GPT-6 Astra、GPT-6.1 Sol、GPT-6.2 Astra / Sol | low, medium, high, xhigh, max |
 
 容量预设：
 
 | 模型 | 上下文 | 最大输出 |
 |---|---|---|
 | Claude Opus 5.5 / Sonnet 5.5 | 1,000,000 | 128,000 |
-| GPT-5.6 / GPT-6 / GPT-6.1 | 1,050,000 | 128,000 |
+| GPT-5.6 / GPT-6 / GPT-6.1 / GPT-6.2 | 1,050,000 | 128,000 |
 | Gemini 4 Hydrogen / Argon、Gemini 3.8 Flash | 1,048,576 | 65,536 |
 | GLM-5.2 / GLM-5.3 | 1,000,000 | 128,000 |
 | DeepSeek Flash / V4 Pro / V4.1 Flash | 1,000,000 | 384,000 |

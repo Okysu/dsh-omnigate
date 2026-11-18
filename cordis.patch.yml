@@ -178,6 +178,28 @@
               high: "high"
               xhigh: "xhigh"
               max: "max"
+          - id: "gpt-6.2-sol"
+            name: "GPT-6.2 Sol"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
+              max: "max"
+          - id: "gpt-6.2-astra"
+            name: "GPT-6.2 Astra"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
+              max: "max"
       omnigate-claude:
         displayName: "OmniGate Claude"
         apiKeyEnv: "OMNIGATE_API_KEY"
