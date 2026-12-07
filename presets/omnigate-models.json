@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 5,
+  "revision": 6,
   "apiKeyEnv": "OMNIGATE_API_KEY",
   "routes": {
     "omnigate": {
@@ -188,6 +188,43 @@
       "description": "Google 旗舰推理模型，统一 1M 上下文、长解码，支持图像与音频输入。思考默认 high 且不可关闭，新增 xhigh 档。"
     },
     {
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "route": "omnigate",
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high"
+      },
+      "description": "Gemini 4 系列多模态模型，1M 上下文，支持图像与音频输入。思考默认 medium 且不可关闭。"
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "vendor": "Google",
+      "route": "omnigate",
+      "contextWindow": 1048576,
+      "maxTokens": 65536,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh"
+      },
+      "description": "Gemini 4 系列高速多模态模型，1M 上下文，默认 high 思考并支持 xhigh 深度推理。"
+    },
+    {
       "id": "glm-5.2:free",
       "name": "GLM-5.2（免费）",
       "vendor": "智谱 AI",
@@ -227,8 +264,8 @@
       "description": "原生多模态，1M 上下文、128K 输出，极致低成本。"
     },
     {
-      "id": "glm-5.3-flashx",
-      "name": "GLM-5.3-FlashX",
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
       "vendor": "智谱 AI",
       "route": "omnigate",
       "contextWindow": 1000000,
@@ -239,10 +276,32 @@
       ],
       "reasoningEfforts": {
         "low": "low",
+        "medium": "medium",
         "high": "high",
+        "xhigh": "xhigh",
         "max": "max"
       },
-      "description": "GLM-5.3-Flash 的高速版本，适合对延迟敏感的 Agent 与编程场景。"
+      "description": "智谱 Loop Transformer 旗舰，1M 上下文与原生多模态。强制思考不可关闭，推荐 max。"
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "vendor": "MiniMax",
+      "route": "omnigate",
+      "contextWindow": 1000000,
+      "maxTokens": 131072,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "description": "MiniMax 旗舰原生多模态模型，2.74T 总参数、1M 上下文，思考不可关闭，默认 max。"
     },
     {
       "id": "gpt-5.6-sol",
@@ -287,6 +346,27 @@
       "description": "GPT-5.6 均衡型模型，适合日常通用任务。"
     },
     {
+      "id": "gpt-5.6-luna",
+      "name": "GPT-5.6 Luna",
+      "vendor": "OpenAI",
+      "route": "omnigate",
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "off": "none",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "description": "GPT-5.6 轻量型号，低成本低延迟，适合大批量日常任务。"
+    },
+    {
       "id": "gpt-6-astra",
       "name": "GPT-6 Astra",
       "vendor": "OpenAI",
@@ -326,6 +406,27 @@
         "max": "max"
       },
       "description": "GPT-6 高性能型号，面向复杂编程与智能体工作流。"
+    },
+    {
+      "id": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "route": "omnigate",
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "off": "none",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "description": "GPT-6 轻量型号，主打低延迟与极低成本，仍支持工具调用与推理。"
     },
     {
       "id": "gpt-6.1-sol",

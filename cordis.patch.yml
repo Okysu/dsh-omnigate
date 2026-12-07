@@ -77,6 +77,25 @@
               medium: "medium"
               high: "high"
               xhigh: "xhigh"
+          - id: "gemini-4-carbon"
+            name: "Gemini 4 Carbon"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+          - id: "gemini-4-neon"
+            name: "Gemini 4 Neon"
+            contextWindow: 1048576
+            maxTokens: 65536
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
           - id: "glm-5.2:free"
             name: "GLM-5.2（免费）"
             contextWindow: 1000000
@@ -99,14 +118,27 @@
               low: "low"
               high: "high"
               max: "max"
-          - id: "glm-5.3-flashx"
-            name: "GLM-5.3-FlashX"
+          - id: "glm-5.4"
+            name: "GLM-5.4"
             contextWindow: 1000000
             maxTokens: 128000
             input: ["text", "image"]
             reasoningEfforts:
               low: "low"
+              medium: "medium"
               high: "high"
+              xhigh: "xhigh"
+              max: "max"
+          - id: "minimax-m4"
+            name: "MiniMax M4"
+            contextWindow: 1000000
+            maxTokens: 131072
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
               max: "max"
           - id: "gpt-5.6-sol"
             name: "GPT-5.6 Sol"
@@ -132,6 +164,18 @@
               high: "high"
               xhigh: "xhigh"
               max: "max"
+          - id: "gpt-5.6-luna"
+            name: "GPT-5.6 Luna"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: ["text", "image"]
+            reasoningEfforts:
+              off: "none"
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
+              max: "max"
           - id: "gpt-6-astra"
             name: "GPT-6 Astra"
             contextWindow: 1050000
@@ -145,6 +189,18 @@
               max: "max"
           - id: "gpt-6-sol"
             name: "GPT-6 Sol"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: ["text", "image"]
+            reasoningEfforts:
+              off: "none"
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
+              max: "max"
+          - id: "gpt-6-luna"
+            name: "GPT-6 Luna"
             contextWindow: 1050000
             maxTokens: 128000
             input: ["text", "image"]
