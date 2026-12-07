@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { apply } from "../lib/index.js";
@@ -158,8 +159,12 @@ test("serves the bundled preset with both routes", async () => {
   assert.equal(body.ok, true);
   assert.equal(body.source, "bundled");
   assert.deepEqual(Object.keys(body.providers).sort(), ["omnigate", "omnigate-claude"]);
-  assert.equal(body.providers.omnigate.models.length, 13);
-  assert.equal(body.providers["omnigate-claude"].models.length, 2);
+  // Counts track the bundled preset, so adding a model upstream needs no test edit.
+  const bundled = JSON.parse(readFileSync(new URL("../presets/omnigate-models.json", import.meta.url), "utf8"));
+  for (const routeId of ["omnigate", "omnigate-claude"]) {
+    const expected = bundled.models.filter((model) => model.route === routeId).length;
+    assert.equal(body.providers[routeId].models.length, expected, `${routeId} model count`);
+  }
   assert.equal(body.providers.omnigate.api, "openai-responses");
 });
 
