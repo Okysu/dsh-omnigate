@@ -13,6 +13,17 @@
         api: "openai-responses"
         baseURL: "https://gate.oky.su/v1"
         models:
+          - id: "gpt-6.3-astra"
+            name: "GPT-6.3 Astra"
+            contextWindow: 1050000
+            maxTokens: 128000
+            input: ["text", "image"]
+            reasoningEfforts:
+              low: "low"
+              medium: "medium"
+              high: "high"
+              xhigh: "xhigh"
+              max: "max"
           - id: "gpt-6.2-astra"
             name: "GPT-6.2 Astra"
             contextWindow: 1050000
@@ -81,44 +92,8 @@
               high: "high"
               xhigh: "xhigh"
               max: "max"
-          - id: "gpt-6-luna"
-            name: "GPT-6 Luna"
-            contextWindow: 1050000
-            maxTokens: 128000
-            input: ["text", "image"]
-            reasoningEfforts:
-              off: "none"
-              low: "low"
-              medium: "medium"
-              high: "high"
-              xhigh: "xhigh"
-              max: "max"
           - id: "gpt-5.6-sol"
             name: "GPT-5.6 Sol"
-            contextWindow: 1050000
-            maxTokens: 128000
-            input: ["text", "image"]
-            reasoningEfforts:
-              off: "none"
-              low: "low"
-              medium: "medium"
-              high: "high"
-              xhigh: "xhigh"
-              max: "max"
-          - id: "gpt-5.6-terra"
-            name: "GPT-5.6 Terra"
-            contextWindow: 1050000
-            maxTokens: 128000
-            input: ["text", "image"]
-            reasoningEfforts:
-              off: "none"
-              low: "low"
-              medium: "medium"
-              high: "high"
-              xhigh: "xhigh"
-              max: "max"
-          - id: "gpt-5.6-luna"
-            name: "GPT-5.6 Luna"
             contextWindow: 1050000
             maxTokens: 128000
             input: ["text", "image"]

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 7,
+  "revision": 8,
   "apiKeyEnv": "OMNIGATE_API_KEY",
   "routes": {
     "omnigate": {
@@ -60,6 +60,26 @@
         "forceAdaptiveThinking": true
       },
       "description": "Anthropic 均衡型号，在能力、速度与成本之间取得平衡。"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "route": "omnigate",
+      "contextWindow": 1050000,
+      "maxTokens": 128000,
+      "input": [
+        "text",
+        "image"
+      ],
+      "reasoningEfforts": {
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+        "xhigh": "xhigh",
+        "max": "max"
+      },
+      "description": "GPT-6.3 旗舰，面向最难的复杂编程、视觉设计与研究任务，支持跨工具调用的持续推理。"
     },
     {
       "id": "gpt-6.2-astra",
@@ -184,27 +204,6 @@
       "description": "GPT-6.1 均衡型模型，适合日常通用任务。"
     },
     {
-      "id": "gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "route": "omnigate",
-      "contextWindow": 1050000,
-      "maxTokens": 128000,
-      "input": [
-        "text",
-        "image"
-      ],
-      "reasoningEfforts": {
-        "off": "none",
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": "max"
-      },
-      "description": "GPT-6 轻量型号，主打低延迟与极低成本，仍支持工具调用与推理。"
-    },
-    {
       "id": "gpt-5.6-sol",
       "name": "GPT-5.6 Sol",
       "vendor": "OpenAI",
@@ -224,48 +223,6 @@
         "max": "max"
       },
       "description": "GPT-5.6 旗舰模型，面向复杂推理、编程与科学研究。"
-    },
-    {
-      "id": "gpt-5.6-terra",
-      "name": "GPT-5.6 Terra",
-      "vendor": "OpenAI",
-      "route": "omnigate",
-      "contextWindow": 1050000,
-      "maxTokens": 128000,
-      "input": [
-        "text",
-        "image"
-      ],
-      "reasoningEfforts": {
-        "off": "none",
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": "max"
-      },
-      "description": "GPT-5.6 均衡型模型，适合日常通用任务。"
-    },
-    {
-      "id": "gpt-5.6-luna",
-      "name": "GPT-5.6 Luna",
-      "vendor": "OpenAI",
-      "route": "omnigate",
-      "contextWindow": 1050000,
-      "maxTokens": 128000,
-      "input": [
-        "text",
-        "image"
-      ],
-      "reasoningEfforts": {
-        "off": "none",
-        "low": "low",
-        "medium": "medium",
-        "high": "high",
-        "xhigh": "xhigh",
-        "max": "max"
-      },
-      "description": "GPT-5.6 轻量型号，低成本低延迟，适合大批量日常任务。"
     },
     {
       "id": "gemini-4-hydrogen",
