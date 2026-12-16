@@ -83,6 +83,15 @@ test("client plugin registers the quota widget and the OmniGate setup card", asy
   assert.equal(setup.options.key, "llm-pi-ai");
   assert.equal(typeof setup.component, "function");
 
+  const { nodePrefs, routeForNode } = module.__internals;
+  const row = { baseURL: "https://gate.oky.su/v1", headers: { "X-Test": "a" }, models: [{ id: "custom" }] };
+  const prefs = { node: "shanghai-01", gzip: true };
+  const next = routeForNode("omnigate", row, prefs);
+  assert.equal(next.baseURL, "https://gate-cn.yby.zone/v1");
+  assert.equal(routeForNode("omnigate-claude", row, prefs).baseURL, "https://gate-cn.yby.zone");
+  assert.deepEqual(nodePrefs({ omnigate: next }), prefs);
+  assert.deepEqual(routeForNode("omnigate", next, { node: "master", gzip: false }), row);
+  assert.equal(nodePrefs({ omnigate: { baseURL: "https://custom.invalid" } }).node, "");
   const { remainingRatioOf, weightedRemainingRatio, percentText, ruleLabelOf } = module.__internals;
   assert.equal(remainingRatioOf({ limit: 100, used: 25 }), 0.75);
   assert.equal(remainingRatioOf({ limit: 100, remaining: 25 }), 0.25);

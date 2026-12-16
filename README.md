@@ -1,6 +1,14 @@
 # dsh-omnigate
 
-使用 [Magpie](https://usemagpie.ai/) 的用户请看 [OmniGate Provider 和额度查询](magpie/README.md)。
+使用 [Magpie](https://usemagpie.ai/) 的用户请看 [OmniGate for Magpie](https://github.com/Okysu/magpie-omnigate)。
+
+## 节点与请求压缩
+
+首次添加可选择东京主站或上海 Edge。已有用户打开侧边栏的 **OmniGate 额度面板**，点击「重新测速」，选择节点、勾选 Gzip，然后点击「保存节点设置」。两条已安装路由共用这个选择，原有凭据引用和自定义模型保留。选择节点会替换自定义地址。额度查询沿用原账户接口。
+
+测速由 DSH 宿主匿名访问两个节点的 `/v1/models`，检查 API 鉴权响应，显示往返耗时。上海的结果包含主站转发时间。离线时请手动切换，插件不会自动重发模型请求。
+
+新建路由默认开启 Gzip，已有路由需手动开启。插件在宿主运行时包装 fetch，只对带有专用标记的官方节点 Chat、Responses 和 Messages JSON 请求尝试压缩。正文达到 1 KiB 且压缩后更小时才发送 Gzip。使用独立网络栈、绕开宿主 fetch 的客户端不会被压缩。
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的 **OmniGate 中转站插件**：
 
